@@ -15,3 +15,15 @@ Kami menerapkan tiga pilar strategi tagging untuk memastikan traceability (keter
 3. **Environment Tags - Contoh: `latest`, `staging`, `prod`**
    * **Kapan digunakan:** Menunjuk pada versi terakhir yang siap untuk lingkungan tertentu.
    * **Mengapa:** Memudahkan server/cluster (seperti Kubernetes atau Docker Compose) untuk selalu menarik image terbaru tanpa perlu mengubah manifest file setiap kali ada update.
+
+---
+
+## Lifecycle Policy (Auto-delete Old Images)
+
+Untuk menghemat kuota penyimpanan (*storage limit* 500MB pada private repo) dan membersihkan image usang yang tidak terpakai (untagged/old SHA), kami mengonfigurasi kebijakan retensi melalui fitur bawaan GitHub Actions / Package Settings:
+
+1. Buka repositori GitHub Anda setelah di-push.
+2. Masuk ke **Packages** di sebelah kanan bawah halaman utama repo.
+3. Pilih package `container-registry-workflow`.
+4. Buka **Package settings**.
+5. Pada bagian **Manage retention**, aktifkan pembersihan otomatis untuk mendepak image lama yang tidak memiliki tag (*untagged images*) atau image berbasis commit SHA yang berusia lebih dari 30 hari.

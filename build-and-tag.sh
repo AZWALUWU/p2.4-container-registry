@@ -2,7 +2,7 @@
 
 # Definisikan variabel
 REGISTRY="ghcr.io"
-USERNAME="username-github-kamu" # GANTI dengan username GitHub Anda (lowercase)
+USERNAME="azwaluwu" # GANTI dengan username GitHub Anda (lowercase)
 IMAGE_NAME="container-registry-workflow"
 VERSION="1.0.0"
 GIT_SHA=$(git rev-parse --short HEAD 2>/dev/null || echo "no-git")
